@@ -1,0 +1,16 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.perfect_liar.crate.needs as needs
+from std.Logic use inl, inr
+
+pub liar {𝓁} : needs.liar-needs {𝓁}
+liar = record { returns = λ known. grind_qf }
+
+pub honest {𝓁} : needs.honest-needs {𝓁}
+honest = record {
+  returns = λ known. elim known.if-x-y.branch [
+    inl less ↦ grind_qf
+    | inr otherwise ↦ grind_qf
+  ]
+}

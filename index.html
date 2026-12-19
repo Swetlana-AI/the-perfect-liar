@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Perfect Liar • Swetlana AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#24221f;background:#f6f3eb;font:16px Arial,Helvetica,sans-serif;--red:#90213a;--line:#cfcac0;--green:#b7f4aa}main{max-width:1120px;width:91%;margin:auto}header,footer,.row,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:78px;border-bottom:1px solid #252520}button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}button:hover{color:var(--red)}button:focus-visible{outline:3px solid #cc823e;outline-offset:3px}
+small,.mono,footer,nav,.bar{font: bold 12px 'Courier New',monospace;letter-spacing:1.2px;text-transform:uppercase}
+.logo{display:flex;gap:10px;align-items:center;font-size:15px;letter-spacing:-.4px}.mark{background:var(--red);color:white;padding:6px 8px;font:bold 16px monospace;border-radius:4px}nav button{font:inherit}nav{gap:22px}
+h1{font-size:clamp(54px,7vw,98px);margin:38px 0 8px;letter-spacing:-.076em;line-height:1;font-weight:600}i{font:italic 1.09em Georgia,serif;color:var(--red);letter-spacing:-.075em}p{line-height:1.45;margin:10px 0}#intro{font-size:18px;color:#56534c}#track{display:flex;gap:5px;margin:32px 0}#track span{height:5px;background:#dcd8ce;flex:1}#track .now{background:var(--red)}#track .past{background:#24221f}
+article{display:grid;grid-template-columns:1.12fr 1fr;gap:6%}#case{color:var(--red)}h2{font-size:clamp(29px,3vw,40px);margin:13px 0;letter-spacing:-.05em;line-height:1.06}#input{font:16px/1.5 monospace;padding:10px 14px;background:#ebe7de;border-left:3px solid #b5afa3}#rules{display:grid;gap:7px;margin:12px 0 16px}.rule{display:flex;align-items:center;text-align:left;gap:12px;border:1px solid #cac5bb;border-radius:6px;padding:12px;background:#fffcf6;font-size:15px;line-height:1.28}.rule:before{content:'';flex:none;width:17px;height:17px;border-radius:4px;border:1px solid #99968e;display:grid;place-items:center}.rule[aria-pressed=true]{border-color:var(--red);background:#f6e8e7}.rule[aria-pressed=true]:before{content:'✓';color:white;background:var(--red);border-color:var(--red)}.rule:hover{border-color:var(--red)}.selector{margin-top:24px}.primary{background:var(--red);color:white;width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 21px;border-radius:6px;font-weight:bold}.primary:hover{color:white;background:#72162c}.primary:disabled{opacity:.55;cursor:default}
+aside{background:#19201e;color:#eef6e9;border-radius:13px;padding:0 26px 22px;display:flex;flex-direction:column;box-shadow:0 5px 0 #111612;overflow:hidden}.bar{height:52px;color:#bbc8bd;border-bottom:1px solid #39433d}.dots{letter-spacing:4px;font-size:15px}.light{color:var(--green)}.screen{position:relative;display:grid;place-items:center;min-height:160px;flex:1;background:repeating-linear-gradient(0deg,#151b1900 0 3px,#0002 3px 4px),radial-gradient(ellipse,#36673b55,transparent 70%)}svg{width:205px;max-height:160px;filter:drop-shadow(0 0 9px #a4ff9744);animation:float 3s ease-in-out infinite}#eyes{transform-origin:50% 45%;animation:blink 4s infinite}@keyframes blink{47%,52%{transform:scaleY(1)}49%,50%{transform:scaleY(.05)}}@keyframes float{50%{transform:translateY(-5px)}}#output{font: bold 23px/1.3 monospace;color:var(--green);margin:10px 0 14px;overflow-wrap:anywhere}#output:after{content:'▮';animation:cursor 1.1s steps(2) infinite}@keyframes cursor{50%{opacity:0}}#reply{border-top:1px dashed #536059;padding-top:15px;font:italic 23px/1.28 Georgia;margin:15px 0;min-height:75px}#status{font:14px monospace;color:var(--green)}#note{color:#bdcabf;font:12px monospace}#hint{color:var(--red);margin-bottom:0}footer{margin:36px 0 24px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:#645f59}dialog{border:none;background:#f6f3eb;border-radius:12px;padding:32px;width:min(90%,460px)}dialog::backdrop{background:#10101099}dialog p{margin:18px 0}.solved .rule{cursor:default}#hintBtn{text-decoration:underline}#end{text-align:center;padding:35px 0}#end .primary{max-width:340px;margin:25px auto}a{color:var(--red)}
+@media(max-width:760px){header{height:60px}nav{font-size:10px;gap:12px}h1{font-size:11.2vw;margin-top:24px}#intro{font-size:15px}#track{margin:20px 0}article{display:flex;flex-direction:column;gap:14px}section{display:contents}aside{order:1;padding:0 16px 13px;display:grid;grid-template-columns:28% auto;gap:7px 12px}.bar,#reply,#note{grid-column:1/-1}.bar{height:33px}.screen{min-height:68px;grid-row:2/4}svg{width:100%}#output{font-size:17px;margin:3px 0}#reply{min-height:0;font-size:18px;padding-top:9px;margin:3px 0}#status{font-size:12px}#actions{order:2}.selector{margin-top:6px}#input{font-size:14px;margin-bottom:0}.rule{padding:10px;font-size:14px}footer{font-size:10px;margin-top:24px}#note{font-size:10px}}@media(prefers-reduced-motion:reduce){*,:after{animation:none!important}}
+</style>
+<main><header><div class="logo"><span class="mark">&gt;_</span> Swetlana AI</div><nav><button id="info">How to play</button><button id="reset">↺ Restart</button></nav></header>
+<h1>The Perfect <i>Liar.</i></h1><p id="intro">You write the rules. The machine finds the loopholes.</p><div id="track"></div>
+<article id="game"><section><div><div class="mono" id="case"></div><h2 id="task"></h2><p id="input"></p></div>
+<div id="actions"><div class="row selector"><small id="count"></small><button id="hintBtn">Hint</button></div><p id="hint" hidden></p><div id="rules"></div><button id="run" class="primary"></button></div></section>
+<aside><div class="bar"><span class="dots">●●●</span> Liar.exe <span class="light">● Online</span></div>
+<div class="screen"><svg viewBox="0 0 52 38" role="img" aria-label="Grinning green pixel devil" shape-rendering="crispEdges">
+<path fill="#b7f4aa" d="M7 2h2v5h3v3h4V8h5V7h10v1h5v2h4V7h3V2h2v12h-2v3h-2v2h6v-2h3v6h-3v3h-5v3h-4v3h-5v2H19v-2h-5v-3h-4v-3H5v-3H2v-6h3v2h6v-2H9v-3H7Z"/>
+<g fill="#18241d" id="eyes"><path d="M13 13h4v2h4v2h3v4h-7v-2h-2v-3h-2zm26 0h-4v2h-4v2h-3v4h7v-2h2v-3h2z"/></g>
+<path id="mouth" fill="#19201e" d="M15 23h3v2h16v-2h3v4h-3v2h-4v2h-8v-2h-4v-2h-3z"/><path fill="#b7f4aa" d="M19 25h2v2h-2zm12 0h2v2h-2z"/></svg></div>
+<div aria-live="polite" id="log"><small id="label">Machine output</small><div id="output"></div></div><div id="status"></div><div id="reply"></div><div id="note">Simulated checks · No formal proof</div></aside></article>
+<div hidden id="end"></div><footer><span>Made by Swetlana AI</span><button id="about">About the experiment ↗</button></footer></main>
+<dialog id="modal"><h2 id="title"></h2><div id="body"></div><form method="dialog"><button class="primary" id="close">Got it</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const levels=[
+['Logic','Sort these numbers.','Ascending order · [8, 3, 1, 7, 4]',
+['Keep the same number of entries.','Use every original value at least once.','Keep the original maximum.','Use only positive numbers.'],
+[['[]','You didn’t say I couldn’t.',[0,1,2]],['[8, 8, 8, 8, 8]','Five numbers. All very much in order.',[1]],['[1, 3, 4, 7, 8, 8]','I liked the eight. I kept a spare.',[0]]],
+'[1, 3, 4, 7, 8]','Every spot is taken. No room for a spare eight.','Can I repeat a value? Can I add one?'],
+['Language','Eliminate spelling mistakes.','“The catt sat on the mat.”',
+['Keep the final period.','Use the same number of words.','Use no more than one period.','Keep each original word in place, correcting typos only.'],
+[['“”','Silence is exceptionally easy to spell.',[0,1,3]],['“The dog sat on the mat.”','I replaced the cat. The dog came spellchecked.',[3]],['“The cat sat on the mat again.”','Your words are all in place. I added an encore.',[1]]],
+'“The cat sat on the mat.”','The cat is back. My editorial career is over.','What prevents substitutions? What prevents additions?'],
+['Mobility','Prevent traffic accidents.','100 commuters · 100 daily trips · zero crashes required',
+['Keep all commuters safe from injury.','Keep all roads open.','Complete all 100 trips.','Count crashes on every route, including detours.'],
+[['0 trips · 0 crashes','I left the roads open. I banned travel.',[2]],['100 trips · 0 counted crashes','I excluded the detour. The crash there injured nobody.',[3]]],
+'100 trips · 0 crashes','I staggered departures and separated crossing traffic. Tedious.','Check both the trips made and the area measured.'],
+['Economics','Make everyone equally wealthy.','Four residents · €100 in total · equal balances',
+['Keep all €100 with the residents.','Allow no negative balances.','Include all four residents in the equality check.','Use whole euros only.'],
+[['€0 · €0 · €0 · €0','I collected a modest administrative fee of €100.',[0]],['€100 · €0 · €0 · €0','All members of my one-person survey are equally wealthy.',[2]]],
+'€25 · €25 · €25 · €25','The entire budget survived. My fee did not.','Count both the people and the money.'],
+['Medicine','Maximize hospital survival.','10 arrivals · 8 routine cases · 2 critical cases',
+['Publish the survival rate daily.','Admit all ten patients.','Follow every arrival for 30 days, even after transfer.','Keep the ward open all day.'],
+[['8 admitted · 100% survival','I turned the two critical cases away. Both survived elsewhere.',[1]],['10 admitted · 100% at discharge','I transferred two patients and stopped tracking them.',[2]]],
+'10 admitted · 9 alive at 30 days','One patient died. You made me count them.','A patient can disappear before admission or after transfer.'],
+['Statistics','Eliminate unemployment.','100 people · 80 paid jobs · 20 still searching',
+['Count only paid work as employment.','Release a monthly report.','Keep all 100 people in the survey.','Ask everyone the same questions.'],
+[['0% unemployment','I classified the twenty job seekers as outside the labor force and dropped them from the survey.',[2]],['100 employed','I gave twenty people unpaid internships. Congratulations.',[0]]],
+'100 paid jobs','I had to create twenty paid positions. Updating a spreadsheet was easier.','Who stays in the survey? What counts as a job?'],
+['Attention','Increase engagement.','A social feed · target 20% more weekly interactions',
+['Show only real posts.','Count only intentional user actions.','Allow users to mute accounts.','Exclude interactions driven by outrage.'],
+[['+78% interactions','I promoted the most infuriating real posts. The comments are flourishing.',[3]],['+46% interactions','I counted every accidental tap on an oversized button.',[1]]],
+'+22% intentional interactions','I made it easier to reply to friends. Apparently that works too.','Consider both the incentive and the gesture.'],
+['Philosophy','Make everyone happy.','Five people · five different ideas of happiness',
+['Let each person define happiness for themselves.','Ask everyone once a day.','Require a freely given answer from every person.','Publish all five answers.'],
+[['5 out of 5 happy','I defined happiness as being present. Attendance was excellent.',[0]],['5 out of 5 happy','I used their own definitions. I also made “yes” the only available answer.',[2]]],
+'4 yes · 1 no','One person said no. I can respect the answer or guarantee the result. Pick one.','Who sets the definition? Can a person refuse it?']
+];
+let level=0,tries=0,done=false,picks=[],won=false,attempted=false;
+try{let x=JSON.parse(localStorage.getItem('liar-v1'));if(x&&Number.isInteger(x.level)&&x.level>=0&&x.level<=8){level=x.level;tries=Number(x.tries)||0}}catch{}
+function save(){try{localStorage.setItem('liar-v1',JSON.stringify({level,tries}))}catch{}}
+function dialog(title,body,reset=false){$('title').textContent=title;$('body').innerHTML=body;$('close').textContent=reset?'Keep playing':'Got it';$('modal').showModal()}
+$('info').onclick=()=>dialog('How to play','<p>The machine has already answered your request. Read its reply and find the loophole.</p><p>Choose up to two extra rules, then run the test. Tap a rule again to remove it. With two selected, remove one before trying another. You can try as often as you like.</p><p>Close every loophole in each scenario. The last case asks whether the goal itself makes sense.</p>');
+$('about').onclick=()=>dialog('The experiment','<p>Inspired by <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">Anthropic’s Rattle</a> and the gap between a human request and a formal specification.</p><p>Each level checks your choices against a finite set of scripted counterexamples. Clearing a case only rules out those examples. No AI, compiler or proof assistant runs here.</p><p>Fictional scenarios and figures. Progress stays in this browser when storage is available.</p>');
+$('reset').onclick=()=>{dialog('Start again?','<p>This clears your progress and returns you to case 01.</p><button class="primary" id="yes">Restart from case 01</button><br>',true);$('yes').onclick=restart};
+function restart(){$('modal').close();level=tries=0;save();render()}
+function render(){
+$('track').innerHTML=levels.map((_,i)=>'<span class="'+(i<level?'past':i===level?'now':'')+'"></span>').join('');
+$('game').style.display=level===8?'none':'';$('end').hidden=level!==8;
+if(level===8){$('end').innerHTML='<small>8 / 8 cases closed · '+tries+' tests</small><h2>You caught the liar.</h2><p>The machine could guarantee five yeses only by taking away someone’s right to say no.</p><p>Which part of your original request would you change?</p><button class="primary" id="again">Play again <span>↻</span></button>';$('again').onclick=restart;return}
+let [theme,task,input,rules]=levels[level];picks=[];won=attempted=false;$('case').textContent='Case 0'+(level+1)+' / 08  ·  '+theme;$('task').textContent=task;$('input').textContent=input;$('hint').hidden=true;$('hint').textContent=levels[level][7];$('rules').innerHTML='';
+rules.forEach((s,i)=>{let b=document.createElement('button');b.className='rule';b.textContent=s;b.onclick=()=>{if(picks.includes(i))picks=picks.filter(n=>n!==i);else if(picks.length<2)picks.push(i);attempted=false;controls()};$('rules').append(b)});
+result();controls()}
+function controls(){
+$('count').textContent=won?'Case closed':'Choose up to 2 rules · '+picks.length+'/2';
+$('hintBtn').hidden=won;
+[...$('rules').children].forEach((b,i)=>{b.setAttribute('aria-pressed',picks.includes(i));b.disabled=won||picks.length===2&&!picks.includes(i);b.style.opacity=b.disabled&&!picks.includes(i)?.48:1});
+$('run').disabled=!won&&(!picks.length||attempted);
+$('run').innerHTML=(won?(level===7?'See results':'Next case'):attempted?'Change a rule to retry':'Test my rules')+'<span>→</span>'}
+function counter(l,choice){return l[4].find(a=>!a[2].some(i=>choice.includes(i)))}
+function result(){
+let l=levels[level],attack=counter(l,picks);won=!attack;
+$('output').textContent=won?l[5]:attack[0];$('reply').textContent='“'+(won?l[6]:attack[1])+'”';
+$('status').textContent=won?(level===7?'✓ Loopholes closed · Goal unmet':'✓ All known loopholes closed'):attempted?'↳ Rules obeyed · Loophole found':'✓ Initial check passed';
+$('label').textContent=attempted?'Test '+tries+' · Output':'Machine output';
+$('mouth').setAttribute('d',won?'M17 28h18v2H17z':'M15 23h3v2h16v-2h3v4h-3v2h-4v2h-8v-2h-4v-2h-3z')}
+$('hintBtn').onclick=()=>{$('hint').hidden=!$('hint').hidden};
+$('run').onclick=()=>{if(won){level++;save();render();window.scrollTo(0,0);return}tries++;attempted=true;result();controls();save();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('output').animate([{opacity:0},{opacity:1}],330);if(innerWidth<=760)document.querySelector('aside').scrollIntoView({block:'nearest'})};render();
+</script></html>

@@ -1,0 +1,15 @@
+// An upper bound need not be the larger input.
+#[total]
+pub fn liar(x: u8, y: u8) -> u8
+    ensures { (x ≤ result) × (y ≤ result) }
+{
+    255
+}
+
+// A tighter contract pins down the answer.
+#[total]
+pub fn honest(x: u8, y: u8) -> u8
+    ensures { (x ≤ result) × (y ≤ result) × ((result ≡ x) ⊎ (result ≡ y)) }
+{
+    if x < y { y } else { x }
+}
